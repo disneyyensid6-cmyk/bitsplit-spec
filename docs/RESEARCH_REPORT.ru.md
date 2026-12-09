@@ -45,8 +45,8 @@ flowchart LR
 
 **Ключевая алгебра (доказана с ошибкой `< 1e-5`):**
 Для 4-битного квантованного веса $q \in \{0..15\}$ со сдвигом середины (`Midpoint-Shifted 2b+2b`, **0% переполнения разрядов**):
-- $q_{\text{hi}} = q \gg 2 \in \{0,1,2,3\}$ (строго 2 бита в GPU VRAM)
-- $q_{\text{lo}} = q \ \& \ 3 \in \{0,1,2,3\}$ (строго 2 бита в CPU DDR4)
+- $q_{\text{hi}} = \lfloor q / 4 \rfloor \in \{0,1,2,3\}$ (строго 2 бита в GPU VRAM)
+- $q_{\text{lo}} = q \bmod 4 \in \{0,1,2,3\}$ (строго 2 бита в CPU DDR4)
 
 $$w_{\text{4-bit}} = s \cdot (q - 7.5) \equiv \underbrace{s \cdot (4 q_{\text{hi}} - 6.0)}_{W_{\text{MSB}} \text{ (GPU)}} + \underbrace{s \cdot (q_{\text{lo}} - 1.5)}_{W_{\text{LSB}} \text{ (CPU)}}$$
 
