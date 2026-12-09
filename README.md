@@ -105,7 +105,10 @@ flowchart LR
 
 1. **Midpoint-Shifted 2b+2b Vertical Decomposition (0% overflow):**
    For a 4-bit quantized weight $q \in \{0, \dots, 15\}$, with $q_{\text{hi}} = \lfloor q / 4 \rfloor \in \{0,1,2,3\}$ and $q_{\text{lo}} = q \bmod 4 \in \{0,1,2,3\}$:
-   $$w_4 = s \cdot q + z \equiv \underbrace{s \cdot (4 q_{\text{hi}} + 1.5) + z}_{W_{\text{MSB}} \text{ (GPU)}} + \underbrace{s \cdot (q_{\text{lo}} - 1.5)}_{W_{\text{LSB}} \text{ (CPU)}}$$
+
+   $$
+   w_4 = s \cdot q + z \equiv \underbrace{s \cdot (4 q_{\text{hi}} + 1.5) + z}_{W_{\text{MSB}} \text{ (GPU)}} + \underbrace{s \cdot (q_{\text{lo}} - 1.5)}_{W_{\text{LSB}} \text{ (CPU)}}
+   $$
 2. **FWHT-64 + Balanced Clip (`0.88`):** Block-64 Fast Walsh-Hadamard rotation compresses weight outliers by `2.2×–4.6×` (evaluated on real Qwen weights), while clipping at `0.88` prevents 2-bit norm inflation and adds `+7.3 pp` draft acceptance at zero bit cost.
 3. **Adaptive Sandwich BitSplit (`--gpu-lsb-layers N`):** Promotes the first $N/2$ and last $N/2$ (highest-sensitivity) layers' `W_LSB` into unused VRAM (`50.6 MiB/layer` on 14B), boosting both draft acceptance (`76% → 89–95%`) and DDR4 bandwidth savings.
 4. **Zero-Copy Mapped CUDA Graph Co-Exec (`Strat 8`):** All 48 layers of a verify step run inside a single captured CUDA Graph synchronized with the CPU AVX-VNNI thread pool via cache-bypassing (`ld.global.cv`) PCIe mapped flags — eliminating per-layer WDDM launch latency.
