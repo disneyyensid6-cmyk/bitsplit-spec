@@ -1,0 +1,47 @@
+# Build outputs (Rust & CUDA/MSVC)
+target/
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.obj
+*.o
+*.so
+*.dylib
+*.cubin
+*.ptx
+
+# Model weights & tokenizers (too large for git)
+models/
+*.bsplit
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+tokenizer.json
+vocab.json
+merges.txt
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/
+temp/
+tmp/
+logs/
+*.log
+
+# Local benchmark scratch outputs
+benchmarks/results/*_local.json
+converter/footprint_analysis.json
+converter/conversion_report*.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

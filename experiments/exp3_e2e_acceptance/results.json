@@ -1,0 +1,3062 @@
+{
+  "experiment": "Experiment 1B: End-to-End Real LLM Speculative Draft Acceptance Rate for BitSplit-Spec",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_dir": "Qwen2.5-0.5B-Instruct",
+  "dtype": "float32",
+  "device": "NVIDIA GeForce RTX 2060 SUPER",
+  "torch_version": "2.13.0+cu130",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "group_size": 64,
+  "tokens_per_prompt": 100,
+  "num_prompts": 5,
+  "total_target_tokens_per_eval": 500,
+  "k_values": [
+    4,
+    6
+  ],
+  "prob_temperature": 0.7,
+  "prob_seed": 2026,
+  "fwht_verification": {
+    "block_size": 64,
+    "butterfly_vs_matrix_max_abs_err": 4.76837158203125e-07,
+    "orthonormality_max_abs_err": 0.0
+  },
+  "prompts": [
+    {
+      "id": "russian_prose",
+      "category": "Russian prose explanation",
+      "prompt_len": 115
+    },
+    {
+      "id": "rust_code",
+      "category": "Rust programming code generation",
+      "prompt_len": 83
+    },
+    {
+      "id": "math_reasoning",
+      "category": "Step-by-step math problem",
+      "prompt_len": 131
+    },
+    {
+      "id": "json_extraction",
+      "category": "Structured JSON extraction",
+      "prompt_len": 299
+    },
+    {
+      "id": "english_tech",
+      "category": "English technical explanation",
+      "prompt_len": 83
+    }
+  ],
+  "configs": {
+    "config1_naive_2bit_all": {
+      "label": "Config 1: Naive 2-bit MSB (No Hadamard, ALL linear layers split)",
+      "params": {
+        "split_attn": true,
+        "hadamard_mlp": false,
+        "mlp_type": "naive2",
+        "naive": true,
+        "clip": 1.0
+      },
+      "quantization_stats": {
+        "n_split_linear_layers": 168,
+        "n_4bit_only_linear_layers": 0,
+        "max_abs_w4_minus_wmsb_plus_wlsb": 2.384185791015625e-07,
+        "mlp_target_sqnr_db": 20.538942868255088,
+        "mlp_msb_vs_target_sqnr_db": 4.187042947639792,
+        "mlp_msb_to_target_rms_ratio": 1.1394422620025362,
+        "target_kl_vs_fp32_mean": 0.1102715041488409
+      },
+      "target_sample_snippets": {
+        "russian_prose": "В архитектуре трансформеров, как в вашем случае, механизм внимания (self-attention) - это часть алгоритмов, которые помогают обрабатывать и анализировать больши",
+        "rust_code": "```rust\n// Import necessary packages\nuse std::collections::HashMap;\n\n// Define a generic LRU Cache (LruCache<K, V>) with O(1) get and put operations\n// where K ",
+        "math_reasoning": "To solve this problem, let's first determine the rates of each pipe and then calculate the total time taken to fill the tank.\n\n1. **Determine the rates of each ",
+        "json_extraction": "```json\n{\n  \"incident_id\": \"INC-4821\",\n  \"timestamp_utc\": \"2026-03-14T08:42:00Z\",\n  \"severity\": \"Critical\",\n  \"affected_services\": [\n    {\n      \"name\": \"Auth G",
+        "english_tech": "Certainly! Let's dive into the intricacies of virtual memory, page tables, Translation Lookaside Buffers (TLBs), and page faults in modern 64-bit operating syst"
+      },
+      "greedy": {
+        "K=4": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "500/500",
+            "exact_match_pct": 100.0,
+            "verify_steps": 495,
+            "total_accepted": 0,
+            "total_evaluated_drafts": 495,
+            "total_drafted": 1980,
+            "total_emitted_in_spec": 495,
+            "alpha_pct": 0.0,
+            "draft_utilization_pct": 0.0,
+            "mean_tokens_per_step": 1.0,
+            "iid_geometric_predicted_tau": 1.0
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 15.946
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 15.648
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 15.695
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 17.848
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 15.597
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "500/500",
+            "exact_match_pct": 100.0,
+            "verify_steps": 495,
+            "total_accepted": 0,
+            "total_evaluated_drafts": 495,
+            "total_drafted": 2970,
+            "total_emitted_in_spec": 495,
+            "alpha_pct": 0.0,
+            "draft_utilization_pct": 0.0,
+            "mean_tokens_per_step": 1.0,
+            "iid_geometric_predicted_tau": 1.0
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 21.899
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 21.974
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 21.83
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 21.783
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 21.971
+            }
+          }
+        }
+      },
+      "probabilistic": {
+        "K=4": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 494,
+            "total_accepted": 1,
+            "total_evaluated_drafts": 495,
+            "total_drafted": 1976,
+            "total_emitted_in_spec": 495,
+            "alpha_pct": 0.20202020202020202,
+            "analytical_tv_overlap_pct": 0.002760997028480263,
+            "draft_utilization_pct": 0.05060728744939271,
+            "mean_tokens_per_step": 1.0020242914979758,
+            "iid_geometric_predicted_tau": 1.002024291497942
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "analytical_tv_overlap_pct": 0.0023474136348349875,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 16.108
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 98,
+              "total_accepted": 1,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 1.0101010101010102,
+              "analytical_tv_overlap_pct": 0.006836462977929021,
+              "draft_utilization_pct": 0.25510204081632654,
+              "mean_tokens_per_step": 1.010204081632653,
+              "accepted_hist": [
+                97,
+                1,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 17.488
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "analytical_tv_overlap_pct": 0.0009860118046530046,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 16.189
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "analytical_tv_overlap_pct": 0.0016632288235213064,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 16.07
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "analytical_tv_overlap_pct": 0.0019718679014629954,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 16.11
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 495,
+            "total_accepted": 0,
+            "total_evaluated_drafts": 495,
+            "total_drafted": 2970,
+            "total_emitted_in_spec": 495,
+            "alpha_pct": 0.0,
+            "analytical_tv_overlap_pct": 0.0025215369742633124,
+            "draft_utilization_pct": 0.0,
+            "mean_tokens_per_step": 1.0,
+            "iid_geometric_predicted_tau": 1.0
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "analytical_tv_overlap_pct": 0.0019981315516913387,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 22.018
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "analytical_tv_overlap_pct": 0.004702608631516204,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 22.032
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "analytical_tv_overlap_pct": 0.001365709467140677,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 22.164
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "analytical_tv_overlap_pct": 0.0016760524771335316,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 22.067
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 99,
+              "total_accepted": 0,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 0.0,
+              "analytical_tv_overlap_pct": 0.0028651827438348106,
+              "draft_utilization_pct": 0.0,
+              "mean_tokens_per_step": 1.0,
+              "accepted_hist": [
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 21.961
+            }
+          }
+        }
+      }
+    },
+    "config2_zc_2bit_mlp_noh": {
+      "label": "Config 2: Zero-centered 2-bit MSB (No Hadamard; Attn/Emb/LM 4-bit, MLP split)",
+      "params": {
+        "split_attn": false,
+        "hadamard_mlp": false,
+        "mlp_type": "zc2",
+        "naive": false,
+        "clip": 1.0
+      },
+      "quantization_stats": {
+        "n_split_linear_layers": 72,
+        "n_4bit_only_linear_layers": 96,
+        "max_abs_w4_minus_wmsb_plus_wlsb": 1.1920928955078125e-07,
+        "mlp_target_sqnr_db": 20.538942868255088,
+        "mlp_msb_vs_target_sqnr_db": 8.614354588030151,
+        "mlp_msb_to_target_rms_ratio": 1.0271094948069388,
+        "target_kl_vs_fp32_mean": 0.11027149874716997
+      },
+      "target_sample_snippets": {
+        "russian_prose": "В архитектуре трансформеров, как в вашем случае, механизм внимания (self-attention) - это часть алгоритмов, которые помогают обрабатывать и анализировать больши",
+        "rust_code": "```rust\n// Import necessary packages\nuse std::collections::HashMap;\n\n// Define a generic LRU Cache (LruCache<K, V>) with O(1) get and put operations\n// where K ",
+        "math_reasoning": "To solve this problem, let's first determine the rates of each pipe and then calculate the total time taken to fill the tank.\n\n1. **Determine the rates of each ",
+        "json_extraction": "```json\n{\n  \"incident_id\": \"INC-4821\",\n  \"timestamp_utc\": \"2026-03-14T08:42:00Z\",\n  \"severity\": \"Critical\",\n  \"affected_services\": [\n    {\n      \"name\": \"Auth G",
+        "english_tech": "Certainly! Let's dive into the intricacies of virtual memory, page tables, Translation Lookaside Buffers (TLBs), and page faults in modern 64-bit operating syst"
+      },
+      "greedy": {
+        "K=4": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "501/501",
+            "exact_match_pct": 100.0,
+            "verify_steps": 241,
+            "total_accepted": 255,
+            "total_evaluated_drafts": 469,
+            "total_drafted": 964,
+            "total_emitted_in_spec": 496,
+            "alpha_pct": 54.37100213219617,
+            "draft_utilization_pct": 26.45228215767635,
+            "mean_tokens_per_step": 2.0580912863070537,
+            "iid_geometric_predicted_tau": 2.0874540160516095
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 64,
+              "total_accepted": 35,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 36.08247422680412,
+              "draft_utilization_pct": 13.671875,
+              "mean_tokens_per_step": 1.546875,
+              "accepted_hist": [
+                45,
+                10,
+                4,
+                3,
+                2
+              ],
+              "elapsed_s": 10.16
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 51,
+              "total_accepted": 48,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 51.06382978723404,
+              "draft_utilization_pct": 23.52941176470588,
+              "mean_tokens_per_step": 1.9411764705882353,
+              "accepted_hist": [
+                27,
+                12,
+                5,
+                2,
+                5
+              ],
+              "elapsed_s": 8.027
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 45,
+              "total_accepted": 55,
+              "total_evaluated_drafts": 93,
+              "alpha_pct": 59.13978494623656,
+              "draft_utilization_pct": 30.555555555555557,
+              "mean_tokens_per_step": 2.2222222222222223,
+              "accepted_hist": [
+                23,
+                6,
+                6,
+                3,
+                7
+              ],
+              "elapsed_s": 7.096
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 30,
+              "total_accepted": 69,
+              "total_evaluated_drafts": 87,
+              "alpha_pct": 79.3103448275862,
+              "draft_utilization_pct": 57.49999999999999,
+              "mean_tokens_per_step": 3.3,
+              "accepted_hist": [
+                8,
+                2,
+                5,
+                3,
+                12
+              ],
+              "elapsed_s": 4.653
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 51,
+              "total_accepted": 48,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 48.97959183673469,
+              "draft_utilization_pct": 23.52941176470588,
+              "mean_tokens_per_step": 1.9411764705882353,
+              "accepted_hist": [
+                22,
+                17,
+                6,
+                5,
+                1
+              ],
+              "elapsed_s": 8.055
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "501/501",
+            "exact_match_pct": 100.0,
+            "verify_steps": 237,
+            "total_accepted": 259,
+            "total_evaluated_drafts": 489,
+            "total_drafted": 1422,
+            "total_emitted_in_spec": 496,
+            "alpha_pct": 52.965235173824134,
+            "draft_utilization_pct": 18.213783403656823,
+            "mean_tokens_per_step": 2.0928270042194095,
+            "iid_geometric_predicted_tau": 2.1012260272618373
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 63,
+              "total_accepted": 36,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 36.734693877551024,
+              "draft_utilization_pct": 9.523809523809524,
+              "mean_tokens_per_step": 1.5714285714285714,
+              "accepted_hist": [
+                45,
+                9,
+                4,
+                3,
+                1,
+                0,
+                1
+              ],
+              "elapsed_s": 13.695
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 50,
+              "total_accepted": 49,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 50.51546391752577,
+              "draft_utilization_pct": 16.333333333333332,
+              "mean_tokens_per_step": 1.98,
+              "accepted_hist": [
+                26,
+                13,
+                6,
+                1,
+                1,
+                1,
+                2
+              ],
+              "elapsed_s": 10.876
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 43,
+              "total_accepted": 57,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 57.57575757575758,
+              "draft_utilization_pct": 22.093023255813954,
+              "mean_tokens_per_step": 2.3255813953488373,
+              "accepted_hist": [
+                22,
+                6,
+                5,
+                3,
+                4,
+                2,
+                1
+              ],
+              "elapsed_s": 9.48
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 29,
+              "total_accepted": 70,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 72.91666666666666,
+              "draft_utilization_pct": 40.229885057471265,
+              "mean_tokens_per_step": 3.413793103448276,
+              "accepted_hist": [
+                8,
+                2,
+                6,
+                3,
+                6,
+                1,
+                3
+              ],
+              "elapsed_s": 6.609
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 52,
+              "total_accepted": 47,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 47.474747474747474,
+              "draft_utilization_pct": 15.064102564102564,
+              "mean_tokens_per_step": 1.9038461538461537,
+              "accepted_hist": [
+                23,
+                18,
+                6,
+                4,
+                0,
+                1,
+                0
+              ],
+              "elapsed_s": 11.458
+            }
+          }
+        }
+      },
+      "probabilistic": {
+        "K=4": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 250,
+            "total_accepted": 251,
+            "total_evaluated_drafts": 478,
+            "total_drafted": 1000,
+            "total_emitted_in_spec": 501,
+            "alpha_pct": 52.51046025104602,
+            "analytical_tv_overlap_pct": 51.879698302852276,
+            "draft_utilization_pct": 25.1,
+            "mean_tokens_per_step": 2.004,
+            "iid_geometric_predicted_tau": 2.0216587854860655
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 60,
+              "total_accepted": 39,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 40.20618556701031,
+              "analytical_tv_overlap_pct": 38.658757912713256,
+              "draft_utilization_pct": 16.25,
+              "mean_tokens_per_step": 1.65,
+              "accepted_hist": [
+                38,
+                11,
+                7,
+                2,
+                2
+              ],
+              "elapsed_s": 9.678
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 62,
+              "total_accepted": 37,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 37.755102040816325,
+              "analytical_tv_overlap_pct": 40.50581662230222,
+              "draft_utilization_pct": 14.919354838709678,
+              "mean_tokens_per_step": 1.596774193548387,
+              "accepted_hist": [
+                40,
+                13,
+                4,
+                4,
+                1
+              ],
+              "elapsed_s": 9.811
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 46,
+              "total_accepted": 56,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 57.73195876288659,
+              "analytical_tv_overlap_pct": 53.15543660521502,
+              "draft_utilization_pct": 30.434782608695656,
+              "mean_tokens_per_step": 2.217391304347826,
+              "accepted_hist": [
+                22,
+                7,
+                7,
+                5,
+                5
+              ],
+              "elapsed_s": 7.323
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 33,
+              "total_accepted": 68,
+              "total_evaluated_drafts": 90,
+              "alpha_pct": 75.55555555555556,
+              "analytical_tv_overlap_pct": 75.86285532151629,
+              "draft_utilization_pct": 51.515151515151516,
+              "mean_tokens_per_step": 3.0606060606060606,
+              "accepted_hist": [
+                7,
+                7,
+                7,
+                1,
+                11
+              ],
+              "elapsed_s": 5.146
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 49,
+              "total_accepted": 51,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 53.125,
+              "analytical_tv_overlap_pct": 53.07595742294021,
+              "draft_utilization_pct": 26.02040816326531,
+              "mean_tokens_per_step": 2.0408163265306123,
+              "accepted_hist": [
+                23,
+                13,
+                5,
+                4,
+                4
+              ],
+              "elapsed_s": 7.8
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 245,
+            "total_accepted": 251,
+            "total_evaluated_drafts": 487,
+            "total_drafted": 1470,
+            "total_emitted_in_spec": 496,
+            "alpha_pct": 51.54004106776181,
+            "analytical_tv_overlap_pct": 53.23943366941013,
+            "draft_utilization_pct": 17.07482993197279,
+            "mean_tokens_per_step": 2.024489795918367,
+            "iid_geometric_predicted_tau": 2.0436236775538337
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 76,
+              "total_accepted": 24,
+              "total_evaluated_drafts": 100,
+              "alpha_pct": 24.0,
+              "analytical_tv_overlap_pct": 29.981778894964005,
+              "draft_utilization_pct": 5.263157894736842,
+              "mean_tokens_per_step": 1.3157894736842106,
+              "accepted_hist": [
+                60,
+                10,
+                4,
+                2,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 16.939
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 48,
+              "total_accepted": 51,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 52.57731958762887,
+              "analytical_tv_overlap_pct": 53.45874366352427,
+              "draft_utilization_pct": 17.708333333333336,
+              "mean_tokens_per_step": 2.0625,
+              "accepted_hist": [
+                23,
+                14,
+                4,
+                3,
+                2,
+                0,
+                2
+              ],
+              "elapsed_s": 10.655
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 32,
+              "total_accepted": 67,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 71.27659574468085,
+              "analytical_tv_overlap_pct": 69.26039796685957,
+              "draft_utilization_pct": 34.89583333333333,
+              "mean_tokens_per_step": 3.09375,
+              "accepted_hist": [
+                10,
+                7,
+                4,
+                2,
+                4,
+                0,
+                5
+              ],
+              "elapsed_s": 7.166
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 37,
+              "total_accepted": 62,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 63.91752577319587,
+              "analytical_tv_overlap_pct": 67.53079913438135,
+              "draft_utilization_pct": 27.927927927927925,
+              "mean_tokens_per_step": 2.675675675675676,
+              "accepted_hist": [
+                17,
+                4,
+                3,
+                4,
+                7,
+                0,
+                2
+              ],
+              "elapsed_s": 8.178
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 52,
+              "total_accepted": 47,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 47.474747474747474,
+              "analytical_tv_overlap_pct": 47.30265906287564,
+              "draft_utilization_pct": 15.064102564102564,
+              "mean_tokens_per_step": 1.9038461538461537,
+              "accepted_hist": [
+                23,
+                17,
+                7,
+                4,
+                1,
+                0,
+                0
+              ],
+              "elapsed_s": 11.613
+            }
+          }
+        }
+      }
+    },
+    "config3_fwht_zc_2bit_mlp": {
+      "label": "Config 3: FWHT(64) + Zero-centered 2-bit MSB (Attn 4-bit, MLP split, unclipped)",
+      "params": {
+        "split_attn": false,
+        "hadamard_mlp": true,
+        "mlp_type": "zc2",
+        "naive": false,
+        "clip": 1.0
+      },
+      "quantization_stats": {
+        "n_split_linear_layers": 72,
+        "n_4bit_only_linear_layers": 96,
+        "max_abs_w4_minus_wmsb_plus_wlsb": 1.1920928955078125e-07,
+        "mlp_target_sqnr_db": 20.97704635185795,
+        "mlp_msb_vs_target_sqnr_db": 9.053391261733516,
+        "mlp_msb_to_target_rms_ratio": 1.024076959103628,
+        "target_kl_vs_fp32_mean": 0.10654733926057816
+      },
+      "target_sample_snippets": {
+        "russian_prose": "Вот подробный ответ на ваш вопрос:\n\n1. Механизм внимания в архитектуре трансформеров:\n\nАрхитектура трансформеров - это слои в машинном обучении, которые выполня",
+        "rust_code": "```rust\n// Import necessary packages\nuse std::collections::HashMap;\n\n// Define a generic LRU Cache with O(1) get and put operations\npub struct LruCache<K, V> {\n",
+        "math_reasoning": "To solve this problem, let's first determine the rates at which each pipe fills or empties the tank.\n\n1. **Rate of Pipe A:**\n   - Pipe A can fill the tank in 6 ",
+        "json_extraction": "```json\n{\n  \"incident_id\": \"123456\",\n  \"timestamp_utc\": \"2026-03-14T08:42:00Z\",\n  \"severity\": \"Critical\",\n  \"affected_services\": [\n    {\n      \"name\": \"Auth Gat",
+        "english_tech": "Certainly! Here's a detailed technical explanation of how virtual memory, page tables, TLB, and page faults work together in modern 64-bit operating systems and"
+      },
+      "greedy": {
+        "K=4": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "504/504",
+            "exact_match_pct": 100.0,
+            "verify_steps": 214,
+            "total_accepted": 285,
+            "total_evaluated_drafts": 463,
+            "total_drafted": 856,
+            "total_emitted_in_spec": 499,
+            "alpha_pct": 61.55507559395248,
+            "draft_utilization_pct": 33.294392523364486,
+            "mean_tokens_per_step": 2.3317757009345796,
+            "iid_geometric_predicted_tau": 2.3712546340669554
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 65,
+              "total_accepted": 34,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 34.69387755102041,
+              "draft_utilization_pct": 13.076923076923078,
+              "mean_tokens_per_step": 1.523076923076923,
+              "accepted_hist": [
+                42,
+                16,
+                4,
+                2,
+                1
+              ],
+              "elapsed_s": 11.078
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 46,
+              "total_accepted": 53,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 55.208333333333336,
+              "draft_utilization_pct": 28.804347826086957,
+              "mean_tokens_per_step": 2.152173913043478,
+              "accepted_hist": [
+                18,
+                12,
+                10,
+                3,
+                3
+              ],
+              "elapsed_s": 7.968
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "102/102",
+              "exact_match_pct": 100.0,
+              "verify_steps": 30,
+              "total_accepted": 71,
+              "total_evaluated_drafts": 89,
+              "alpha_pct": 79.7752808988764,
+              "draft_utilization_pct": 59.166666666666664,
+              "mean_tokens_per_step": 3.3666666666666667,
+              "accepted_hist": [
+                4,
+                8,
+                3,
+                3,
+                12
+              ],
+              "elapsed_s": 5.157
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 29,
+              "total_accepted": 71,
+              "total_evaluated_drafts": 86,
+              "alpha_pct": 82.55813953488372,
+              "draft_utilization_pct": 61.206896551724135,
+              "mean_tokens_per_step": 3.4482758620689653,
+              "accepted_hist": [
+                7,
+                3,
+                3,
+                2,
+                14
+              ],
+              "elapsed_s": 4.933
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 44,
+              "total_accepted": 56,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 59.57446808510638,
+              "draft_utilization_pct": 31.818181818181817,
+              "mean_tokens_per_step": 2.272727272727273,
+              "accepted_hist": [
+                21,
+                6,
+                7,
+                4,
+                6
+              ],
+              "elapsed_s": 7.473
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "510/510",
+            "exact_match_pct": 100.0,
+            "verify_steps": 205,
+            "total_accepted": 300,
+            "total_evaluated_drafts": 487,
+            "total_drafted": 1230,
+            "total_emitted_in_spec": 505,
+            "alpha_pct": 61.601642710472284,
+            "draft_utilization_pct": 24.390243902439025,
+            "mean_tokens_per_step": 2.4634146341463414,
+            "iid_geometric_predicted_tau": 2.516611627127955
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 65,
+              "total_accepted": 34,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 34.34343434343434,
+              "draft_utilization_pct": 8.717948717948717,
+              "mean_tokens_per_step": 1.523076923076923,
+              "accepted_hist": [
+                42,
+                16,
+                4,
+                2,
+                1,
+                0,
+                0
+              ],
+              "elapsed_s": 15.546
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 45,
+              "total_accepted": 54,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 55.670103092783506,
+              "draft_utilization_pct": 20.0,
+              "mean_tokens_per_step": 2.2,
+              "accepted_hist": [
+                19,
+                11,
+                9,
+                3,
+                1,
+                0,
+                2
+              ],
+              "elapsed_s": 10.734
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "104/104",
+              "exact_match_pct": 100.0,
+              "verify_steps": 28,
+              "total_accepted": 75,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 77.31958762886599,
+              "draft_utilization_pct": 44.642857142857146,
+              "mean_tokens_per_step": 3.6785714285714284,
+              "accepted_hist": [
+                5,
+                7,
+                3,
+                4,
+                1,
+                2,
+                6
+              ],
+              "elapsed_s": 6.624
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "105/105",
+              "exact_match_pct": 100.0,
+              "verify_steps": 25,
+              "total_accepted": 79,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 82.29166666666666,
+              "draft_utilization_pct": 52.666666666666664,
+              "mean_tokens_per_step": 4.16,
+              "accepted_hist": [
+                6,
+                3,
+                3,
+                1,
+                1,
+                3,
+                8
+              ],
+              "elapsed_s": 5.909
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 42,
+              "total_accepted": 58,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 59.183673469387756,
+              "draft_utilization_pct": 23.015873015873016,
+              "mean_tokens_per_step": 2.380952380952381,
+              "accepted_hist": [
+                21,
+                5,
+                6,
+                4,
+                3,
+                1,
+                2
+              ],
+              "elapsed_s": 10.004
+            }
+          }
+        }
+      },
+      "probabilistic": {
+        "K=4": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 231,
+            "total_accepted": 273,
+            "total_evaluated_drafts": 474,
+            "total_drafted": 924,
+            "total_emitted_in_spec": 504,
+            "alpha_pct": 57.59493670886076,
+            "analytical_tv_overlap_pct": 61.0612971149058,
+            "draft_utilization_pct": 29.545454545454547,
+            "mean_tokens_per_step": 2.1818181818181817,
+            "iid_geometric_predicted_tau": 2.208756239492801
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 68,
+              "total_accepted": 31,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 31.63265306122449,
+              "analytical_tv_overlap_pct": 34.76913847190208,
+              "draft_utilization_pct": 11.397058823529411,
+              "mean_tokens_per_step": 1.4558823529411764,
+              "accepted_hist": [
+                48,
+                13,
+                4,
+                2,
+                1
+              ],
+              "elapsed_s": 11.822
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 54,
+              "total_accepted": 45,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 45.91836734693878,
+              "analytical_tv_overlap_pct": 53.27539345940304,
+              "draft_utilization_pct": 20.833333333333336,
+              "mean_tokens_per_step": 1.8333333333333333,
+              "accepted_hist": [
+                27,
+                15,
+                7,
+                4,
+                1
+              ],
+              "elapsed_s": 9.301
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 39,
+              "total_accepted": 64,
+              "total_evaluated_drafts": 95,
+              "alpha_pct": 67.36842105263158,
+              "analytical_tv_overlap_pct": 71.90199514556872,
+              "draft_utilization_pct": 41.02564102564102,
+              "mean_tokens_per_step": 2.641025641025641,
+              "accepted_hist": [
+                13,
+                7,
+                8,
+                3,
+                8
+              ],
+              "elapsed_s": 6.735
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 29,
+              "total_accepted": 73,
+              "total_evaluated_drafts": 89,
+              "alpha_pct": 82.02247191011236,
+              "analytical_tv_overlap_pct": 84.3145509192745,
+              "draft_utilization_pct": 62.93103448275862,
+              "mean_tokens_per_step": 3.5172413793103448,
+              "accepted_hist": [
+                5,
+                4,
+                4,
+                3,
+                13
+              ],
+              "elapsed_s": 4.967
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 41,
+              "total_accepted": 60,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 63.829787234042556,
+              "analytical_tv_overlap_pct": 63.61708651652117,
+              "draft_utilization_pct": 36.58536585365854,
+              "mean_tokens_per_step": 2.4634146341463414,
+              "accepted_hist": [
+                16,
+                7,
+                8,
+                3,
+                7
+              ],
+              "elapsed_s": 7.046
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 204,
+            "total_accepted": 298,
+            "total_evaluated_drafts": 487,
+            "total_drafted": 1224,
+            "total_emitted_in_spec": 502,
+            "alpha_pct": 61.19096509240246,
+            "analytical_tv_overlap_pct": 62.00188000369877,
+            "draft_utilization_pct": 24.34640522875817,
+            "mean_tokens_per_step": 2.4607843137254903,
+            "iid_geometric_predicted_tau": 2.4939485624441966
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 62,
+              "total_accepted": 37,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 37.37373737373738,
+              "analytical_tv_overlap_pct": 37.63319139229657,
+              "draft_utilization_pct": 9.946236559139784,
+              "mean_tokens_per_step": 1.596774193548387,
+              "accepted_hist": [
+                37,
+                17,
+                5,
+                2,
+                1,
+                0,
+                0
+              ],
+              "elapsed_s": 14.944
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 39,
+              "total_accepted": 64,
+              "total_evaluated_drafts": 100,
+              "alpha_pct": 64.0,
+              "analytical_tv_overlap_pct": 65.51050832393048,
+              "draft_utilization_pct": 27.350427350427353,
+              "mean_tokens_per_step": 2.641025641025641,
+              "accepted_hist": [
+                16,
+                8,
+                3,
+                5,
+                3,
+                1,
+                3
+              ],
+              "elapsed_s": 9.378
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 30,
+              "total_accepted": 70,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 72.91666666666666,
+              "analytical_tv_overlap_pct": 73.01637841349779,
+              "draft_utilization_pct": 38.88888888888889,
+              "mean_tokens_per_step": 3.3333333333333335,
+              "accepted_hist": [
+                8,
+                5,
+                3,
+                7,
+                1,
+                2,
+                4
+              ],
+              "elapsed_s": 7.226
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 25,
+              "total_accepted": 76,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 80.85106382978722,
+              "analytical_tv_overlap_pct": 81.74857532766065,
+              "draft_utilization_pct": 50.66666666666667,
+              "mean_tokens_per_step": 4.04,
+              "accepted_hist": [
+                7,
+                1,
+                4,
+                2,
+                1,
+                3,
+                7
+              ],
+              "elapsed_s": 6.019
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 48,
+              "total_accepted": 51,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 52.04081632653062,
+              "analytical_tv_overlap_pct": 53.308575235459266,
+              "draft_utilization_pct": 17.708333333333336,
+              "mean_tokens_per_step": 2.0625,
+              "accepted_hist": [
+                21,
+                16,
+                3,
+                5,
+                2,
+                0,
+                1
+              ],
+              "elapsed_s": 11.6
+            }
+          }
+        }
+      },
+      "leviathan_lossless_check": {
+        "n_trials": 20000,
+        "temperature": 0.7,
+        "exact_analytical_alpha": 0.025571981444954872,
+        "empirical_accept_rate": 0.026799999177455902,
+        "spec_vs_target_tv_distance": 0.012671935372054577,
+        "direct_target_mc_floor_tv_distance": 0.010819097980856895
+      }
+    },
+    "config3b_fwht_balanced_2bit_mlp": {
+      "label": "Config 3b: FWHT(64) + Optimal Balanced-Clipped ZC 2-bit MSB (clip=0.88, norm-matched)",
+      "params": {
+        "split_attn": false,
+        "hadamard_mlp": true,
+        "mlp_type": "zc2",
+        "naive": false,
+        "clip": 0.88
+      },
+      "quantization_stats": {
+        "n_split_linear_layers": 72,
+        "n_4bit_only_linear_layers": 96,
+        "max_abs_w4_minus_wmsb_plus_wlsb": 5.960464477539063e-08,
+        "mlp_target_sqnr_db": 20.424275296068686,
+        "mlp_msb_vs_target_sqnr_db": 9.874979864503082,
+        "mlp_msb_to_target_rms_ratio": 0.9991801851683845,
+        "target_kl_vs_fp32_mean": 0.10667109005153179
+      },
+      "target_sample_snippets": {
+        "russian_prose": "В архитектуре трансформеров, механизм внимания (self-attention) используется для распределения внимания между векторами видах на входе. Это помогает улучшить ка",
+        "rust_code": "```rust\nuse std::collections::HashMap;\n\nstruct LruCache<K, V> {\n    cache: HashMap<K, V>,\n    max_size: usize,\n}\n\nimpl<K, V> LruCache<K, V> {\n    fn new(max_siz",
+        "math_reasoning": "To solve this problem, we need to determine the rates at which each pipe fills or empties the tank, and then combine these rates to find out how long it takes t",
+        "json_extraction": "```json\n{\n  \"incident_id\": \"INC-4821\",\n  \"timestamp_utc\": \"2026-03-14T08:42:00Z\",\n  \"severity\": \"Critical\",\n  \"affected_services\": [\n    {\n      \"name\": \"Auth G",
+        "english_tech": "Certainly! Here's a detailed technical explanation of how virtual memory, page tables, TLB, and page faults work together in modern 64-bit operating systems and"
+      },
+      "greedy": {
+        "K=4": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "506/506",
+            "exact_match_pct": 100.0,
+            "verify_steps": 189,
+            "total_accepted": 312,
+            "total_evaluated_drafts": 455,
+            "total_drafted": 756,
+            "total_emitted_in_spec": 501,
+            "alpha_pct": 68.57142857142857,
+            "draft_utilization_pct": 41.269841269841265,
+            "mean_tokens_per_step": 2.6507936507936507,
+            "iid_geometric_predicted_tau": 2.699435901707622
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 61,
+              "total_accepted": 38,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 39.175257731958766,
+              "draft_utilization_pct": 15.573770491803279,
+              "mean_tokens_per_step": 1.6229508196721312,
+              "accepted_hist": [
+                40,
+                10,
+                7,
+                2,
+                2
+              ],
+              "elapsed_s": 10.389
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 36,
+              "total_accepted": 63,
+              "total_evaluated_drafts": 93,
+              "alpha_pct": 67.74193548387096,
+              "draft_utilization_pct": 43.75,
+              "mean_tokens_per_step": 2.75,
+              "accepted_hist": [
+                9,
+                8,
+                8,
+                5,
+                6
+              ],
+              "elapsed_s": 6.092
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "102/102",
+              "exact_match_pct": 100.0,
+              "verify_steps": 30,
+              "total_accepted": 71,
+              "total_evaluated_drafts": 89,
+              "alpha_pct": 79.7752808988764,
+              "draft_utilization_pct": 59.166666666666664,
+              "mean_tokens_per_step": 3.3666666666666667,
+              "accepted_hist": [
+                5,
+                6,
+                4,
+                3,
+                12
+              ],
+              "elapsed_s": 5.112
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "102/102",
+              "exact_match_pct": 100.0,
+              "verify_steps": 24,
+              "total_accepted": 77,
+              "total_evaluated_drafts": 84,
+              "alpha_pct": 91.66666666666666,
+              "draft_utilization_pct": 80.20833333333334,
+              "mean_tokens_per_step": 4.208333333333333,
+              "accepted_hist": [
+                3,
+                1,
+                1,
+                2,
+                17
+              ],
+              "elapsed_s": 4.107
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "102/102",
+              "exact_match_pct": 100.0,
+              "verify_steps": 38,
+              "total_accepted": 63,
+              "total_evaluated_drafts": 92,
+              "alpha_pct": 68.47826086956522,
+              "draft_utilization_pct": 41.44736842105263,
+              "mean_tokens_per_step": 2.6578947368421053,
+              "accepted_hist": [
+                14,
+                7,
+                4,
+                4,
+                9
+              ],
+              "elapsed_s": 6.523
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "509/509",
+            "exact_match_pct": 100.0,
+            "verify_steps": 174,
+            "total_accepted": 330,
+            "total_evaluated_drafts": 479,
+            "total_drafted": 1044,
+            "total_emitted_in_spec": 504,
+            "alpha_pct": 68.89352818371609,
+            "draft_utilization_pct": 31.60919540229885,
+            "mean_tokens_per_step": 2.896551724137931,
+            "iid_geometric_predicted_tau": 2.977956086284876
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 60,
+              "total_accepted": 39,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 39.795918367346935,
+              "draft_utilization_pct": 10.833333333333334,
+              "mean_tokens_per_step": 1.65,
+              "accepted_hist": [
+                40,
+                10,
+                6,
+                2,
+                0,
+                1,
+                1
+              ],
+              "elapsed_s": 14.288
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 34,
+              "total_accepted": 66,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 68.04123711340206,
+              "draft_utilization_pct": 32.35294117647059,
+              "mean_tokens_per_step": 2.9411764705882355,
+              "accepted_hist": [
+                9,
+                7,
+                8,
+                4,
+                2,
+                1,
+                3
+              ],
+              "elapsed_s": 8.136
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "103/103",
+              "exact_match_pct": 100.0,
+              "verify_steps": 27,
+              "total_accepted": 75,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 76.53061224489795,
+              "draft_utilization_pct": 46.2962962962963,
+              "mean_tokens_per_step": 3.7777777777777777,
+              "accepted_hist": [
+                5,
+                4,
+                4,
+                3,
+                5,
+                2,
+                4
+              ],
+              "elapsed_s": 6.384
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "103/103",
+              "exact_match_pct": 100.0,
+              "verify_steps": 18,
+              "total_accepted": 84,
+              "total_evaluated_drafts": 91,
+              "alpha_pct": 92.3076923076923,
+              "draft_utilization_pct": 77.77777777777779,
+              "mean_tokens_per_step": 5.666666666666667,
+              "accepted_hist": [
+                1,
+                1,
+                1,
+                2,
+                1,
+                1,
+                11
+              ],
+              "elapsed_s": 4.199
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "102/102",
+              "exact_match_pct": 100.0,
+              "verify_steps": 35,
+              "total_accepted": 66,
+              "total_evaluated_drafts": 95,
+              "alpha_pct": 69.47368421052632,
+              "draft_utilization_pct": 31.428571428571427,
+              "mean_tokens_per_step": 2.8857142857142857,
+              "accepted_hist": [
+                15,
+                5,
+                3,
+                5,
+                1,
+                0,
+                6
+              ],
+              "elapsed_s": 8.318
+            }
+          }
+        }
+      },
+      "probabilistic": {
+        "K=4": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 191,
+            "total_accepted": 312,
+            "total_evaluated_drafts": 460,
+            "total_drafted": 764,
+            "total_emitted_in_spec": 503,
+            "alpha_pct": 67.82608695652173,
+            "analytical_tv_overlap_pct": 68.59669536380629,
+            "draft_utilization_pct": 40.83769633507853,
+            "mean_tokens_per_step": 2.6335078534031413,
+            "iid_geometric_predicted_tau": 2.6619591039197257
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 58,
+              "total_accepted": 42,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 43.29896907216495,
+              "analytical_tv_overlap_pct": 43.36434591782985,
+              "draft_utilization_pct": 18.103448275862068,
+              "mean_tokens_per_step": 1.7241379310344827,
+              "accepted_hist": [
+                36,
+                11,
+                5,
+                3,
+                3
+              ],
+              "elapsed_s": 10.062
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 36,
+              "total_accepted": 65,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 69.14893617021278,
+              "analytical_tv_overlap_pct": 64.91099405003354,
+              "draft_utilization_pct": 45.13888888888889,
+              "mean_tokens_per_step": 2.8055555555555554,
+              "accepted_hist": [
+                7,
+                11,
+                7,
+                4,
+                7
+              ],
+              "elapsed_s": 6.23
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 35,
+              "total_accepted": 65,
+              "total_evaluated_drafts": 93,
+              "alpha_pct": 69.89247311827957,
+              "analytical_tv_overlap_pct": 70.7425825272797,
+              "draft_utilization_pct": 46.42857142857143,
+              "mean_tokens_per_step": 2.857142857142857,
+              "accepted_hist": [
+                7,
+                8,
+                10,
+                3,
+                7
+              ],
+              "elapsed_s": 6.021
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 24,
+              "total_accepted": 78,
+              "total_evaluated_drafts": 84,
+              "alpha_pct": 92.85714285714286,
+              "analytical_tv_overlap_pct": 91.74049384226757,
+              "draft_utilization_pct": 81.25,
+              "mean_tokens_per_step": 4.25,
+              "accepted_hist": [
+                3,
+                1,
+                1,
+                1,
+                18
+              ],
+              "elapsed_s": 4.174
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 38,
+              "total_accepted": 62,
+              "total_evaluated_drafts": 92,
+              "alpha_pct": 67.3913043478261,
+              "analytical_tv_overlap_pct": 75.66568711772561,
+              "draft_utilization_pct": 40.78947368421053,
+              "mean_tokens_per_step": 2.6315789473684212,
+              "accepted_hist": [
+                14,
+                6,
+                6,
+                4,
+                8
+              ],
+              "elapsed_s": 6.555
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 171,
+            "total_accepted": 331,
+            "total_evaluated_drafts": 478,
+            "total_drafted": 1026,
+            "total_emitted_in_spec": 502,
+            "alpha_pct": 69.24686192468619,
+            "analytical_tv_overlap_pct": 68.15797805952741,
+            "draft_utilization_pct": 32.26120857699805,
+            "mean_tokens_per_step": 2.935672514619883,
+            "iid_geometric_predicted_tau": 3.003438113050262
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 58,
+              "total_accepted": 45,
+              "total_evaluated_drafts": 102,
+              "alpha_pct": 44.11764705882353,
+              "analytical_tv_overlap_pct": 42.87432419410192,
+              "draft_utilization_pct": 12.931034482758621,
+              "mean_tokens_per_step": 1.7758620689655173,
+              "accepted_hist": [
+                35,
+                10,
+                9,
+                1,
+                2,
+                0,
+                1
+              ],
+              "elapsed_s": 13.93
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 33,
+              "total_accepted": 66,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 68.75,
+              "analytical_tv_overlap_pct": 65.6795288103846,
+              "draft_utilization_pct": 33.33333333333333,
+              "mean_tokens_per_step": 3.0,
+              "accepted_hist": [
+                9,
+                9,
+                6,
+                1,
+                1,
+                4,
+                3
+              ],
+              "elapsed_s": 7.799
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 31,
+              "total_accepted": 68,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 72.3404255319149,
+              "analytical_tv_overlap_pct": 74.04952512935121,
+              "draft_utilization_pct": 36.55913978494624,
+              "mean_tokens_per_step": 3.193548387096774,
+              "accepted_hist": [
+                9,
+                7,
+                3,
+                4,
+                2,
+                1,
+                5
+              ],
+              "elapsed_s": 7.36
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 18,
+              "total_accepted": 84,
+              "total_evaluated_drafts": 91,
+              "alpha_pct": 92.3076923076923,
+              "analytical_tv_overlap_pct": 91.66677041634263,
+              "draft_utilization_pct": 77.77777777777779,
+              "mean_tokens_per_step": 5.666666666666667,
+              "accepted_hist": [
+                1,
+                1,
+                1,
+                2,
+                1,
+                1,
+                11
+              ],
+              "elapsed_s": 4.259
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 31,
+              "total_accepted": 68,
+              "total_evaluated_drafts": 95,
+              "alpha_pct": 71.57894736842105,
+              "analytical_tv_overlap_pct": 69.46069693486942,
+              "draft_utilization_pct": 36.55913978494624,
+              "mean_tokens_per_step": 3.193548387096774,
+              "accepted_hist": [
+                11,
+                2,
+                6,
+                4,
+                2,
+                2,
+                4
+              ],
+              "elapsed_s": 7.342
+            }
+          }
+        }
+      }
+    },
+    "config4_fwht_ternary_158_mlp": {
+      "label": "Config 4: FWHT(64) + Optimal 1.58-bit Ternary MSB + exact W4 residual LSB (Attn 4-bit, MLP split)",
+      "params": {
+        "split_attn": false,
+        "hadamard_mlp": true,
+        "mlp_type": "ternary158_w4",
+        "naive": false,
+        "clip": 1.0
+      },
+      "quantization_stats": {
+        "n_split_linear_layers": 72,
+        "n_4bit_only_linear_layers": 96,
+        "max_abs_w4_minus_wmsb_plus_wlsb": 7.450580596923828e-09,
+        "mlp_target_sqnr_db": 20.97704635185795,
+        "mlp_msb_vs_target_sqnr_db": 7.376941859460206,
+        "mlp_msb_to_target_rms_ratio": 0.9039143793761426,
+        "target_kl_vs_fp32_mean": 0.10654738619923591
+      },
+      "target_sample_snippets": {
+        "russian_prose": "Вот подробный ответ на ваш вопрос:\n\n1. Механизм внимания в архитектуре трансформеров:\n\nАрхитектура трансформеров - это слои в машинном обучении, которые выполня",
+        "rust_code": "```rust\n// Import necessary packages\nuse std::collections::HashMap;\n\n// Define a generic LRU Cache with O(1) get and put operations\npub struct LruCache<K, V> {\n",
+        "math_reasoning": "To solve this problem, let's first determine the rates at which each pipe fills or empties the tank.\n\n1. **Rate of Pipe A:**\n   - Pipe A can fill the tank in 6 ",
+        "json_extraction": "```json\n{\n  \"incident_id\": \"123456\",\n  \"timestamp_utc\": \"2026-03-14T08:42:00Z\",\n  \"severity\": \"Critical\",\n  \"affected_services\": [\n    {\n      \"name\": \"Auth Gat",
+        "english_tech": "Certainly! Here's a detailed technical explanation of how virtual memory, page tables, TLB, and page faults work together in modern 64-bit operating systems and"
+      },
+      "greedy": {
+        "K=4": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "506/506",
+            "exact_match_pct": 100.0,
+            "verify_steps": 253,
+            "total_accepted": 248,
+            "total_evaluated_drafts": 475,
+            "total_drafted": 1012,
+            "total_emitted_in_spec": 501,
+            "alpha_pct": 52.21052631578947,
+            "draft_utilization_pct": 24.50592885375494,
+            "mean_tokens_per_step": 1.9802371541501975,
+            "iid_geometric_predicted_tau": 2.0113293193956463
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 75,
+              "total_accepted": 24,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 24.242424242424242,
+              "draft_utilization_pct": 8.0,
+              "mean_tokens_per_step": 1.32,
+              "accepted_hist": [
+                57,
+                13,
+                4,
+                1,
+                0
+              ],
+              "elapsed_s": 13.003
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 59,
+              "total_accepted": 40,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 41.66666666666667,
+              "draft_utilization_pct": 16.94915254237288,
+              "mean_tokens_per_step": 1.6779661016949152,
+              "accepted_hist": [
+                37,
+                13,
+                3,
+                3,
+                3
+              ],
+              "elapsed_s": 9.962
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "104/104",
+              "exact_match_pct": 100.0,
+              "verify_steps": 40,
+              "total_accepted": 63,
+              "total_evaluated_drafts": 93,
+              "alpha_pct": 67.74193548387096,
+              "draft_utilization_pct": 39.375,
+              "mean_tokens_per_step": 2.575,
+              "accepted_hist": [
+                15,
+                8,
+                6,
+                1,
+                10
+              ],
+              "elapsed_s": 6.787
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 39,
+              "total_accepted": 61,
+              "total_evaluated_drafts": 93,
+              "alpha_pct": 65.59139784946237,
+              "draft_utilization_pct": 39.1025641025641,
+              "mean_tokens_per_step": 2.5641025641025643,
+              "accepted_hist": [
+                13,
+                10,
+                4,
+                5,
+                7
+              ],
+              "elapsed_s": 6.624
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 40,
+              "total_accepted": 60,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 63.829787234042556,
+              "draft_utilization_pct": 37.5,
+              "mean_tokens_per_step": 2.5,
+              "accepted_hist": [
+                17,
+                4,
+                7,
+                6,
+                6
+              ],
+              "elapsed_s": 6.899
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "503/503",
+            "exact_match_pct": 100.0,
+            "verify_steps": 246,
+            "total_accepted": 252,
+            "total_evaluated_drafts": 488,
+            "total_drafted": 1476,
+            "total_emitted_in_spec": 498,
+            "alpha_pct": 51.63934426229508,
+            "draft_utilization_pct": 17.073170731707318,
+            "mean_tokens_per_step": 2.024390243902439,
+            "iid_geometric_predicted_tau": 2.0475490429015846
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 75,
+              "total_accepted": 24,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 24.242424242424242,
+              "draft_utilization_pct": 5.333333333333334,
+              "mean_tokens_per_step": 1.32,
+              "accepted_hist": [
+                57,
+                13,
+                4,
+                1,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 17.796
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 59,
+              "total_accepted": 40,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 40.4040404040404,
+              "draft_utilization_pct": 11.299435028248588,
+              "mean_tokens_per_step": 1.6779661016949152,
+              "accepted_hist": [
+                37,
+                13,
+                3,
+                4,
+                1,
+                1,
+                0
+              ],
+              "elapsed_s": 13.764
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 38,
+              "total_accepted": 62,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 63.91752577319587,
+              "draft_utilization_pct": 27.192982456140353,
+              "mean_tokens_per_step": 2.6315789473684212,
+              "accepted_hist": [
+                15,
+                7,
+                7,
+                2,
+                3,
+                1,
+                3
+              ],
+              "elapsed_s": 8.606
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 37,
+              "total_accepted": 63,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 64.28571428571429,
+              "draft_utilization_pct": 28.37837837837838,
+              "mean_tokens_per_step": 2.7027027027027026,
+              "accepted_hist": [
+                12,
+                9,
+                5,
+                5,
+                3,
+                1,
+                2
+              ],
+              "elapsed_s": 8.077
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 37,
+              "total_accepted": 63,
+              "total_evaluated_drafts": 95,
+              "alpha_pct": 66.3157894736842,
+              "draft_utilization_pct": 28.37837837837838,
+              "mean_tokens_per_step": 2.7027027027027026,
+              "accepted_hist": [
+                17,
+                3,
+                6,
+                6,
+                0,
+                0,
+                5
+              ],
+              "elapsed_s": 8.114
+            }
+          }
+        }
+      },
+      "probabilistic": {
+        "K=4": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 253,
+            "total_accepted": 243,
+            "total_evaluated_drafts": 475,
+            "total_drafted": 1012,
+            "total_emitted_in_spec": 496,
+            "alpha_pct": 51.1578947368421,
+            "analytical_tv_overlap_pct": 50.04309500223055,
+            "draft_utilization_pct": 24.011857707509883,
+            "mean_tokens_per_step": 1.9604743083003953,
+            "iid_geometric_predicted_tau": 1.9756725422499826
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 75,
+              "total_accepted": 24,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 24.242424242424242,
+              "analytical_tv_overlap_pct": 23.16433952713589,
+              "draft_utilization_pct": 8.0,
+              "mean_tokens_per_step": 1.32,
+              "accepted_hist": [
+                59,
+                10,
+                4,
+                2,
+                0
+              ],
+              "elapsed_s": 12.818
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 59,
+              "total_accepted": 40,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 41.66666666666667,
+              "analytical_tv_overlap_pct": 43.53469198462581,
+              "draft_utilization_pct": 16.94915254237288,
+              "mean_tokens_per_step": 1.6779661016949152,
+              "accepted_hist": [
+                37,
+                11,
+                7,
+                1,
+                3
+              ],
+              "elapsed_s": 10.062
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 41,
+              "total_accepted": 58,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 61.702127659574465,
+              "analytical_tv_overlap_pct": 57.325830837660455,
+              "draft_utilization_pct": 35.36585365853659,
+              "mean_tokens_per_step": 2.4146341463414633,
+              "accepted_hist": [
+                15,
+                8,
+                9,
+                4,
+                5
+              ],
+              "elapsed_s": 7.043
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 37,
+              "total_accepted": 62,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 65.95744680851064,
+              "analytical_tv_overlap_pct": 63.47986269514916,
+              "draft_utilization_pct": 41.891891891891895,
+              "mean_tokens_per_step": 2.675675675675676,
+              "accepted_hist": [
+                9,
+                9,
+                9,
+                5,
+                5
+              ],
+              "elapsed_s": 6.263
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 41,
+              "total_accepted": 59,
+              "total_evaluated_drafts": 92,
+              "alpha_pct": 64.13043478260869,
+              "analytical_tv_overlap_pct": 64.58842272027042,
+              "draft_utilization_pct": 35.97560975609756,
+              "mean_tokens_per_step": 2.4390243902439024,
+              "accepted_hist": [
+                18,
+                6,
+                6,
+                3,
+                8
+              ],
+              "elapsed_s": 7.11
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 250,
+            "total_accepted": 252,
+            "total_evaluated_drafts": 490,
+            "total_drafted": 1500,
+            "total_emitted_in_spec": 502,
+            "alpha_pct": 51.42857142857142,
+            "analytical_tv_overlap_pct": 51.53795510187462,
+            "draft_utilization_pct": 16.8,
+            "mean_tokens_per_step": 2.008,
+            "iid_geometric_predicted_tau": 2.0392328116346077
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 79,
+              "total_accepted": 20,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 20.2020202020202,
+              "analytical_tv_overlap_pct": 20.04984850989859,
+              "draft_utilization_pct": 4.219409282700422,
+              "mean_tokens_per_step": 1.2531645569620253,
+              "accepted_hist": [
+                62,
+                15,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 17.322
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 63,
+              "total_accepted": 39,
+              "total_evaluated_drafts": 102,
+              "alpha_pct": 38.23529411764706,
+              "analytical_tv_overlap_pct": 40.351402905282924,
+              "draft_utilization_pct": 10.317460317460316,
+              "mean_tokens_per_step": 1.619047619047619,
+              "accepted_hist": [
+                34,
+                21,
+                6,
+                2,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 13.728
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 47,
+              "total_accepted": 54,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 55.10204081632652,
+              "analytical_tv_overlap_pct": 58.492493317110494,
+              "draft_utilization_pct": 19.148936170212767,
+              "mean_tokens_per_step": 2.148936170212766,
+              "accepted_hist": [
+                25,
+                8,
+                6,
+                4,
+                1,
+                0,
+                3
+              ],
+              "elapsed_s": 10.285
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 34,
+              "total_accepted": 67,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 69.0721649484536,
+              "analytical_tv_overlap_pct": 69.30681714833572,
+              "draft_utilization_pct": 32.84313725490196,
+              "mean_tokens_per_step": 2.9705882352941178,
+              "accepted_hist": [
+                11,
+                5,
+                7,
+                5,
+                1,
+                1,
+                4
+              ],
+              "elapsed_s": 7.428
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 27,
+              "total_accepted": 72,
+              "total_evaluated_drafts": 94,
+              "alpha_pct": 76.59574468085107,
+              "analytical_tv_overlap_pct": 71.25313077270589,
+              "draft_utilization_pct": 44.44444444444444,
+              "mean_tokens_per_step": 3.6666666666666665,
+              "accepted_hist": [
+                7,
+                2,
+                6,
+                3,
+                1,
+                3,
+                5
+              ],
+              "elapsed_s": 5.944
+            }
+          }
+        }
+      }
+    },
+    "config4b_fwht_ternary12_2bitlsb_mlp": {
+      "label": "Config 4b: FWHT(64) + Uniform 1.58-bit Ternary MSB + 2-bit LSB (3.58b exact, clip=0.80)",
+      "params": {
+        "split_attn": false,
+        "hadamard_mlp": true,
+        "mlp_type": "ternary12_2bitlsb",
+        "naive": false,
+        "clip": 0.8
+      },
+      "quantization_stats": {
+        "n_split_linear_layers": 72,
+        "n_4bit_only_linear_layers": 96,
+        "max_abs_w4_minus_wmsb_plus_wlsb": 0.0,
+        "mlp_target_sqnr_db": 17.512045378379014,
+        "mlp_msb_vs_target_sqnr_db": 7.1125515007190865,
+        "mlp_msb_to_target_rms_ratio": 1.033664472826826,
+        "target_kl_vs_fp32_mean": 0.15879210457205772
+      },
+      "target_sample_snippets": {
+        "russian_prose": "В архитектуре трансформеров, как в вашем примере, механизм внимания (self-attention) используется для облегчения обработки информации в обеих частях входного тр",
+        "rust_code": "Below is a complete, well-commented Rust implementation of a generic LRU Cache (LruCache<K, V>) with O(1) get and put operations, including a struct definition,",
+        "math_reasoning": "To solve this multi-step math problem, we need to determine the rates at which Pipe A, Pipe B, and Pipe C fill the tank and then use these rates to find the tot",
+        "json_extraction": "```json\n{\n  \"incident_id\": \"INC-4821\",\n  \"timestamp_utc\": \"2026-03-14T08:42:00Z\",\n  \"severity\": \"Critical\",\n  \"affected_services\": [\n    {\n      \"name\": \"Auth G",
+        "english_tech": "Virtual memory, page tables, TLB, and page faults are all critical components of modern operating systems and x86-64 CPUs, including multi-level paging and copy"
+      },
+      "greedy": {
+        "K=4": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "502/502",
+            "exact_match_pct": 100.0,
+            "verify_steps": 292,
+            "total_accepted": 205,
+            "total_evaluated_drafts": 483,
+            "total_drafted": 1168,
+            "total_emitted_in_spec": 497,
+            "alpha_pct": 42.44306418219462,
+            "draft_utilization_pct": 17.5513698630137,
+            "mean_tokens_per_step": 1.702054794520548,
+            "iid_geometric_predicted_tau": 1.7134804417908283
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 82,
+              "total_accepted": 17,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 17.346938775510203,
+              "draft_utilization_pct": 5.182926829268292,
+              "mean_tokens_per_step": 1.2073170731707317,
+              "accepted_hist": [
+                71,
+                8,
+                1,
+                1,
+                1
+              ],
+              "elapsed_s": 12.809
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 53,
+              "total_accepted": 47,
+              "total_evaluated_drafts": 95,
+              "alpha_pct": 49.473684210526315,
+              "draft_utilization_pct": 22.169811320754718,
+              "mean_tokens_per_step": 1.8867924528301887,
+              "accepted_hist": [
+                29,
+                13,
+                4,
+                2,
+                5
+              ],
+              "elapsed_s": 8.342
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 56,
+              "total_accepted": 43,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 44.79166666666667,
+              "draft_utilization_pct": 19.196428571428573,
+              "mean_tokens_per_step": 1.7678571428571428,
+              "accepted_hist": [
+                30,
+                17,
+                4,
+                2,
+                3
+              ],
+              "elapsed_s": 8.822
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 41,
+              "total_accepted": 59,
+              "total_evaluated_drafts": 95,
+              "alpha_pct": 62.10526315789474,
+              "draft_utilization_pct": 35.97560975609756,
+              "mean_tokens_per_step": 2.4390243902439024,
+              "accepted_hist": [
+                14,
+                10,
+                7,
+                5,
+                5
+              ],
+              "elapsed_s": 6.419
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 60,
+              "total_accepted": 39,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 39.39393939393939,
+              "draft_utilization_pct": 16.25,
+              "mean_tokens_per_step": 1.65,
+              "accepted_hist": [
+                36,
+                14,
+                5,
+                5,
+                0
+              ],
+              "elapsed_s": 9.458
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "exact_match_tokens_500": "500/500",
+            "exact_match_all_emitted": "502/502",
+            "exact_match_pct": 100.0,
+            "verify_steps": 286,
+            "total_accepted": 211,
+            "total_evaluated_drafts": 492,
+            "total_drafted": 1716,
+            "total_emitted_in_spec": 497,
+            "alpha_pct": 42.886178861788615,
+            "draft_utilization_pct": 12.296037296037296,
+            "mean_tokens_per_step": 1.7377622377622377,
+            "iid_geometric_predicted_tau": 1.746217922655317
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 82,
+              "total_accepted": 17,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 17.17171717171717,
+              "draft_utilization_pct": 3.4552845528455287,
+              "mean_tokens_per_step": 1.2073170731707317,
+              "accepted_hist": [
+                71,
+                8,
+                1,
+                1,
+                1,
+                0,
+                0
+              ],
+              "elapsed_s": 17.622
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 51,
+              "total_accepted": 49,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 49.494949494949495,
+              "draft_utilization_pct": 16.013071895424837,
+              "mean_tokens_per_step": 1.9607843137254901,
+              "accepted_hist": [
+                28,
+                12,
+                4,
+                3,
+                1,
+                2,
+                1
+              ],
+              "elapsed_s": 11.046
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 56,
+              "total_accepted": 43,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 44.329896907216494,
+              "draft_utilization_pct": 12.797619047619047,
+              "mean_tokens_per_step": 1.7678571428571428,
+              "accepted_hist": [
+                31,
+                18,
+                3,
+                1,
+                1,
+                0,
+                2
+              ],
+              "elapsed_s": 12.127
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "exact_match_100": "100/100",
+              "exact_match_all": "101/101",
+              "exact_match_pct": 100.0,
+              "verify_steps": 37,
+              "total_accepted": 63,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 64.28571428571429,
+              "draft_utilization_pct": 28.37837837837838,
+              "mean_tokens_per_step": 2.7027027027027026,
+              "accepted_hist": [
+                13,
+                7,
+                7,
+                4,
+                2,
+                2,
+                2
+              ],
+              "elapsed_s": 7.982
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "exact_match_100": "100/100",
+              "exact_match_all": "100/100",
+              "exact_match_pct": 100.0,
+              "verify_steps": 60,
+              "total_accepted": 39,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 39.39393939393939,
+              "draft_utilization_pct": 10.833333333333334,
+              "mean_tokens_per_step": 1.65,
+              "accepted_hist": [
+                36,
+                14,
+                5,
+                5,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 12.896
+            }
+          }
+        }
+      },
+      "probabilistic": {
+        "K=4": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 289,
+            "total_accepted": 213,
+            "total_evaluated_drafts": 486,
+            "total_drafted": 1156,
+            "total_emitted_in_spec": 502,
+            "alpha_pct": 43.82716049382716,
+            "analytical_tv_overlap_pct": 42.40288549254632,
+            "draft_utilization_pct": 18.425605536332178,
+            "mean_tokens_per_step": 1.7370242214532872,
+            "iid_geometric_predicted_tau": 1.7514331855264886
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 79,
+              "total_accepted": 20,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 20.2020202020202,
+              "analytical_tv_overlap_pct": 17.852078609569553,
+              "draft_utilization_pct": 6.329113924050633,
+              "mean_tokens_per_step": 1.2531645569620253,
+              "accepted_hist": [
+                65,
+                10,
+                2,
+                2,
+                0
+              ],
+              "elapsed_s": 12.445
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 53,
+              "total_accepted": 47,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 48.95833333333333,
+              "analytical_tv_overlap_pct": 45.01528323078962,
+              "draft_utilization_pct": 22.169811320754718,
+              "mean_tokens_per_step": 1.8867924528301887,
+              "accepted_hist": [
+                31,
+                9,
+                5,
+                4,
+                4
+              ],
+              "elapsed_s": 8.307
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 66,
+              "total_accepted": 36,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 36.36363636363637,
+              "analytical_tv_overlap_pct": 39.823279574233716,
+              "draft_utilization_pct": 13.636363636363635,
+              "mean_tokens_per_step": 1.5454545454545454,
+              "accepted_hist": [
+                47,
+                11,
+                2,
+                3,
+                3
+              ],
+              "elapsed_s": 10.328
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 42,
+              "total_accepted": 60,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 62.5,
+              "analytical_tv_overlap_pct": 60.95118993382639,
+              "draft_utilization_pct": 35.714285714285715,
+              "mean_tokens_per_step": 2.4285714285714284,
+              "accepted_hist": [
+                13,
+                12,
+                9,
+                2,
+                6
+              ],
+              "elapsed_s": 6.518
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 49,
+              "total_accepted": 50,
+              "total_evaluated_drafts": 96,
+              "alpha_pct": 52.083333333333336,
+              "analytical_tv_overlap_pct": 49.220421514352594,
+              "draft_utilization_pct": 25.510204081632654,
+              "mean_tokens_per_step": 2.020408163265306,
+              "accepted_hist": [
+                24,
+                12,
+                4,
+                6,
+                3
+              ],
+              "elapsed_s": 7.652
+            }
+          }
+        },
+        "K=6": {
+          "overall": {
+            "temperature": 0.7,
+            "verify_steps": 284,
+            "total_accepted": 215,
+            "total_evaluated_drafts": 494,
+            "total_drafted": 1704,
+            "total_emitted_in_spec": 499,
+            "alpha_pct": 43.522267206477736,
+            "analytical_tv_overlap_pct": 44.46271429666001,
+            "draft_utilization_pct": 12.617370892018778,
+            "mean_tokens_per_step": 1.7570422535211268,
+            "iid_geometric_predicted_tau": 1.7653720687894672
+          },
+          "per_prompt": {
+            "russian_prose": {
+              "category": "Russian prose explanation",
+              "verify_steps": 81,
+              "total_accepted": 19,
+              "total_evaluated_drafts": 100,
+              "alpha_pct": 19.0,
+              "analytical_tv_overlap_pct": 21.20392980253382,
+              "draft_utilization_pct": 3.909465020576132,
+              "mean_tokens_per_step": 1.2345679012345678,
+              "accepted_hist": [
+                64,
+                15,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "elapsed_s": 17.677
+            },
+            "rust_code": {
+              "category": "Rust programming code generation",
+              "verify_steps": 60,
+              "total_accepted": 39,
+              "total_evaluated_drafts": 98,
+              "alpha_pct": 39.795918367346935,
+              "analytical_tv_overlap_pct": 43.0591983994446,
+              "draft_utilization_pct": 10.833333333333334,
+              "mean_tokens_per_step": 1.65,
+              "accepted_hist": [
+                38,
+                14,
+                4,
+                1,
+                2,
+                0,
+                1
+              ],
+              "elapsed_s": 13.026
+            },
+            "math_reasoning": {
+              "category": "Step-by-step math problem",
+              "verify_steps": 43,
+              "total_accepted": 57,
+              "total_evaluated_drafts": 97,
+              "alpha_pct": 58.76288659793815,
+              "analytical_tv_overlap_pct": 56.267493958770984,
+              "draft_utilization_pct": 22.093023255813954,
+              "mean_tokens_per_step": 2.3255813953488373,
+              "accepted_hist": [
+                21,
+                9,
+                4,
+                3,
+                2,
+                1,
+                3
+              ],
+              "elapsed_s": 9.434
+            },
+            "json_extraction": {
+              "category": "Structured JSON extraction",
+              "verify_steps": 45,
+              "total_accepted": 56,
+              "total_evaluated_drafts": 100,
+              "alpha_pct": 56.00000000000001,
+              "analytical_tv_overlap_pct": 58.21153337795912,
+              "draft_utilization_pct": 20.74074074074074,
+              "mean_tokens_per_step": 2.2444444444444445,
+              "accepted_hist": [
+                21,
+                9,
+                7,
+                3,
+                2,
+                2,
+                1
+              ],
+              "elapsed_s": 9.731
+            },
+            "english_tech": {
+              "category": "English technical explanation",
+              "verify_steps": 55,
+              "total_accepted": 44,
+              "total_evaluated_drafts": 99,
+              "alpha_pct": 44.44444444444444,
+              "analytical_tv_overlap_pct": 43.891779670246414,
+              "draft_utilization_pct": 13.333333333333334,
+              "mean_tokens_per_step": 1.8,
+              "accepted_hist": [
+                31,
+                10,
+                9,
+                4,
+                1,
+                0,
+                0
+              ],
+              "elapsed_s": 11.998
+            }
+          }
+        }
+      }
+    }
+  },
+  "total_wall_time_s": 1445.97
+}
